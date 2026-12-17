@@ -18,7 +18,17 @@ import io
 import re
 import random
 import asyncio
-
+from andro_cfw import CFWSession
+def main():
+    session = CFWSession.load()
+    app = (
+        ApplicationBuilder()
+        .token(TOKEN)
+        .base_url(session.ptb_base_url())
+        .base_file_url(session.ptb_base_file_url())
+        .build()
+    )
+    # بقیه کد بدون تغییر
 # ----------------- ✅ توابع سازگاری برای اسکیپ کردن کاراکترها -----------------
 
 def escape_html(text):
